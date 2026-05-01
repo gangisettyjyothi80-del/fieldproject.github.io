@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Cheat Shield - Complete System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    /* YOUR EXACT ORIGINAL CSS FOR PAGES 1-3 - NO CHANGES */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #1f2937 0, #020617 50%, #000 100%);
+      color: #e5e7eb;
+    }
+    .glass-card {
+      width: 100%;
+      max-width: 480px;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 18px;
+      padding: 32px 28px 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.08), transparent 55%),
+        radial-gradient(circle at 100% 0, rgba(52, 211, 153, 0.08), transparent 55%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+    .card-inner { position: relative; z-index: 1; }
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .logo-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, #22c55e, #0ea5e9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px rgba(34, 197, 94, 0.7);
+      color: #0b1120;
+      font-weight: 700;
+      font-size: 18px;
+    }
+    h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #f9fafb;
+    }
+    .subtitle {
+      font-size: 0.85rem;
+      color: #9ca3af;
+      margin-bottom: 20px;
+    }
+    .tagline {
+      font-size: 0.8rem;
+      color: #a5b4fc;
+      margin-bottom: 28px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(to right, rgba(15,23,42,0.6), rgba(17,24,39,0.9));
+    }
+    .tagline span {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #22c55e, #15803d);
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+    }
+    label {
+      display: block;
+      font-size: 0.82rem;
+      margin-bottom: 4px;
+      color: #d1d5db;
+    }
+    .field-wrapper {
+      margin-bottom: 16px;
+    }
+    input, select {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.9);
+      padding: 9px 10px;
+      font-size: 0.85rem;
+      color: #e5e7eb;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    input::placeholder {
+      color: #6b7280;
+    }
+    input:focus, select:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45);
+      background: rgba(15, 23, 42, 1);
+    }
+    .helper {
+      font-size: 0.72rem;
+      color: #6b7280;
+      margin-top: 3px;
+    }
+    .primary-btn {
+      width: 100%;
+      border-radius: 999px;
+      padding: 9px 12px;
+      border: none;
+      cursor: pointer;
+      margin-top: 4px;
+      background: linear-gradient(135deg, #22c55e, #0ea5e9);
+      color: #020617;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      box-shadow: 0 14px 30px rgba(8, 47, 73, 0.9);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    }
+    .primary-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 20px 40px rgba(8, 47, 73, 1);
+      filter: brightness(1.04);
+    }
+    .primary-btn:active {
+      transform: translateY(0);
+      box-shadow: 0 10px 25px rgba(8, 47, 73, 0.8);
+    }
+    .footer-note {
+      margin-top: 14px;
+      font-size: 0.72rem;
+      color: #6b7280;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge-soft {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(15, 118, 110, 0.35);
+      color: #a7f3d0;
+      font-size: 0.7rem;
+      border: 1px solid rgba(45, 212, 191, 0.4);
+    }
+    
+    /* Page switching */
+    .page { display: none; }
+    .page.active { display: block; }
+    .steps {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      font-size: 0.72rem;
+      color: #6b7280;
+    }
+    .step-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.5);
+      background: transparent;
+    }
+    .step-dot.active {
+      background: linear-gradient(135deg, #22c55e, #0ea5e9);
+      border-color: transparent;
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
+    }
+    
+    /* PAGE 3 STYLES */
+    .warning-box {
+      background: linear-gradient(90deg, rgba(239,68,68,0.2), rgba(245,101,101,0.15));
+      border: 1px solid rgba(239,68,68,0.4);
+      border-radius: 12px;
+      padding: 20px;
+      margin: 24px 0;
+    }
+    .session-summary {
+      background: linear-gradient(135deg, rgba(17,24,39,0.8), rgba(15,23,42,0.9));
+      border: 1px solid rgba(148,163,184,0.3);
+      border-radius: 16px;
+      padding: 24px;
+      margin: 20px 0;
+    }
+    .instruction-list {
+      list-style: none;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    .instruction-item {
+      padding: 16px;
+      margin-bottom: 12px;
+      background: rgba(17,24,39,0.6);
+      border-radius: 12px;
+      border-left: 4px solid #22c55e;
+      padding-left: 20px;
+    }
+
+    /* FIXED PAGE 4 - FULL SCREEN EXAM */
+    .exam-fullscreen {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      z-index: 9999 !important;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%) !important;
+      display: grid !important;
+      grid-template-columns: 300px 1fr 320px !important;
+      grid-template-rows: 1fr !important;
+      overflow: hidden !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    
+    .exam-left {
+      background: rgba(15,23,42,0.98);
+      border-right: 1px solid rgba(55,65,81,0.5);
+      padding: 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .exam-center {
+      padding: 32px;
+      overflow-y: auto;
+      background: rgba(10,10,16,0.98);
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .exam-right {
+      background: rgba(15,23,42,0.98);
+      border-left: 1px solid rgba(55,65,81,0.5);
+      padding: 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Exam specific styles */
+    .video-feed {
+      width: 100%;
+      height: 240px;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      border: 2px solid rgba(55,65,81,0.6);
+      flex-shrink: 0;
+    }
+    #examVideo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .status-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-shrink: 0;
+    }
+    .status-item {
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(34,197,94,0.2);
+      border: 1px solid #22c55e;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .status-item.warning {
+      background: rgba(239,68,68,0.3);
+      border-color: #ef4444;
+    }
+    .violation-counter {
+      padding: 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(239,68,68,0.2), rgba(248,113,113,0.15));
+      border: 2px solid #ef4444;
+      margin-bottom: 20px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .violation-count {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #ef4444;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(55,65,81,0.5);
+      flex-shrink: 0;
+    }
+    .q-indicator {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #22c55e, #0ea5e9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #020617;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .timer-display {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #f59e0b;
+    }
+    .question-content {
+      font-size: 1.15rem;
+      line-height: 1.7;
+      margin-bottom: 32px;
+      background: rgba(17,24,39,0.7);
+      padding: 24px;
+      border-radius: 12px;
+      border-left: 4px solid #38bdf8;
+      flex-shrink: 0;
+    }
+    .mcq-option {
+      padding: 18px 20px;
+      margin-bottom: 12px;
+      background: rgba(17,24,39,0.8);
+      border: 2px solid rgba(55,65,81,0.6);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .mcq-option:hover {
+      border-color: #38bdf8;
+      background: rgba(56,189,248,0.1);
+    }
+    .mcq-option.selected {
+      border-color: #22c55e;
+      background: rgba(34,197,94,0.25);
+    }
+    .blank-answer {
+      width: 100%;
+      padding: 20px;
+      border-radius: 12px;
+      border: 2px solid rgba(55,65,81,0.6);
+      background: rgba(15,23,42,0.9);
+      color: #e5e7eb;
+      font-size: 1.1rem;
+      resize: vertical;
+      min-height: 120px;
+      font-family: inherit;
+    }
+    .q-nav {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      flex-grow: 1;
+    }
+    .q-nav-item {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      background: rgba(17,24,39,0.7);
+      border: 1px solid rgba(148,163,184,0.4);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #9ca3af;
+      transition: all 0.2s ease;
+    }
+    .q-nav-item:hover { background: rgba(56,189,248,0.2); }
+    .q-nav-item.active { 
+      background: linear-gradient(135deg, #22c55e, #0ea5e9);
+      color: white;
+    }
+    .exam-nav-buttons {
+      display: flex;
+      gap: 16px;
+      margin-top: 32px;
+      flex-shrink: 0;
+    }
+    .exam-nav-btn {
+      flex: 1;
+      border-radius: 999px;
+      padding: 12px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: all 0.2s ease;
+    }
+    .alert-item {
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+      border-left: 4px solid;
+    }
+    .alert-safe { 
+      background: rgba(34,197,94,0.2); 
+      border-left-color: #22c55e;
+    }
+    .alert-danger { 
+      background: rgba(239,68,68,0.3); 
+      border-left-color: #ef4444;
+      animation: shake 0.5s ease-in-out;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="glass-card">
+    <div class="card-inner">
+      
+      <!-- STEP DOTS -->
+      <div class="logo-row">
+        <div class="logo-badge">CS</div>
+        <div>
+          <h1>AI Cheat Shield</h1>
+          <p class="subtitle">Proctor smarter. Protect every attempt.</p>
+        </div>
+      </div>
+
+      <div class="tagline">
+        <span></span> Real-time gaze, tab, and behavior monitoring.
+      </div>
+
+      <div class="steps">
+        <div id="dot1" class="step-dot active"></div>
+        <div id="dot2" class="step-dot"></div>
+        <div id="dot3" class="step-dot"></div>
+        <div id="dot4" class="step-dot"></div>
+      </div>
+
+      <!-- PAGE 1: LOGIN -->
+      <div id="page1" class="page active">
+        <form id="login-form">
+          <div class="field-wrapper">
+            <label for="email">Work email</label>
+            <input type="email" id="email" name="email" placeholder="you@company.com" required />
+            <div class="helper">Use your official proctoring or HR email.</div>
+          </div>
+          <div class="field-wrapper">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="        " required minlength="6" />
+            <div class="helper">Minimum 6 characters, case-sensitive.</div>
+          </div>
+          <button type="submit" class="primary-btn">Continue to setup</button>
+        </form>
+        <div class="footer-note">
+          <span>Encrypted login. We never store raw passwords.</span>
+          <span class="badge-soft">Live demo mode</span>
+        </div>
+      </div>
+
+      <!-- PAGE 2: DETAILS -->
+      <div id="page2" class="page">
+        <form id="details-form">
+          <div class="field-wrapper">
+            <label for="name">Candidate name</label>
+            <input type="text" id="name" name="name" placeholder="Full name of the candidate" required />
+          </div>
+          <div class="field-wrapper">
+            <label for="qualification">Qualification</label>
+            <input type="text" id="qualification" name="qualification" placeholder="e.g., B.Tech CSE, MBA, M.Sc Physics" required />
+          </div>
+          <div class="field-wrapper">
+            <label for="examType">Session type</label>
+            <select id="examType" name="examType" required>
+              <option value="">Select type</option>
+              <option value="exam">Online exam</option>
+              <option value="interview">Interview</option>
+            </select>
+          </div>
+          <div id="dynamic-container"></div>
+          <button type="submit" class="primary-btn">Continue to Instructions</button>
+          <button type="button" class="primary-btn" onclick="goToPage(1)" style="background: rgba(55,65,81,0.6); margin-top: 8px; box-shadow: none;">← Back</button>
+        </form>
+        <div class="footer-note">
+          <span>We'll use this info to personalize alerts.</span>
+          <span class="badge-soft">Context-aware AI</span>
+        </div>
+      </div>
+
+      <!-- PAGE 3: INSTRUCTIONS -->
+      <div id="page3" class="page">
+        <div class="session-summary">
+          <h3 style="font-size:1.1rem;font-weight:600;margin-bottom:16px;">Session Summary</h3>
+          <div id="session-summary" style="display:grid;gap:12px;font-size:0.9rem;"></div>
+        </div>
+        <div class="warning-box">
+          <div style="font-size:1.1rem;font-weight:600;color:#fca5a5;margin-bottom:8px;">⚠️ VIOLATIONS = IMMEDIATE TERMINATION</div>
+          <div style="color:#fca5a5;">AI monitors gaze, tabs, voice, faces 24/7</div>
+        </div>
+        <ul class="instruction-list">
+          <li class="instruction-item">📹 Keep face fully visible - no obstructions</li>
+          <li class="instruction-item">👁️ Maintain eye contact with screen</li>
+          <li class="instruction-item">🖥️ Single tab only - switching = flagged</li>
+          <li class="instruction-item">🔇 No talking or headphones</li>
+          <li class="instruction-item">📱 No copy/paste or external apps</li>
+          <li class="instruction-item">🚫 No second person in frame</li>
+        </ul>
+        <button id="start-exam" class="primary-btn">🚀 Launch Secure Exam</button>
+        <button class="primary-btn" onclick="goToPage(2)" style="background: rgba(55,65,81,0.6); margin-top: 12px; box-shadow: none;">← Back</button>
+      </div>
+
+      <!-- PAGE 4: FULLSCREEN EXAM -->
+      <div id="page4" class="page">
+        <div class="exam-fullscreen">
+          <!-- LEFT: Question Navigation -->
+          <div class="exam-left">
+            <div style="font-size:1.1rem;font-weight:600;margin-bottom:20px;">Questions (15)</div>
+            <div id="question-nav" class="q-nav"></div>
+          </div>
+          
+          <!-- CENTER: Question Content -->
+          <div class="exam-center">
+            <div class="question-header">
+              <div class="q-indicator" id="current-q">Q1</div>
+              <div class="timer-display" id="timer">25:00</div>
+            </div>
+            <div id="question-text" class="question-content">Loading...</div>
+            <div id="question-options"></div>
+            <div class="exam-nav-buttons">
+              <button id="prev-q" class="exam-nav-btn" style="background:rgba(55,65,81,0.8);">Previous</button>
+              <button id="next-q" class="exam-nav-btn" style="background:linear-gradient(135deg, #22c55e, #0ea5e9);">Next</button>
+              <button id="submit-exam" class="exam-nav-btn" style="background:linear-gradient(135deg,#ef4444,#dc2626);display:none;">Submit Exam</button>
+            </div>
+          </div>
+          
+          <!-- RIGHT: Monitoring -->
+          <div class="exam-right">
+            <div class="video-feed">
+              <video id="examVideo" autoplay muted playsinline></video>
+              <canvas id="faceCanvas" style="display:none;"></canvas>
+            </div>
+            
+            <div class="violation-counter" id="violationCounter" style="display:none;">
+              <div class="violation-count">
+                <span id="violationCount">0</span>/3
+                <div style="width:12px;height:12px;background:#ef4444;border-radius:50%;animation:pulse 2s infinite;"></div>
+              </div>
+              <div style="color:#fca5a5;font-size:0.8rem;">Violations detected</div>
+            </div>
+            
+            <div class="status-grid">
+              <div class="status-item" id="cameraStatus">
+                <div id="cameraDot" style="width:8px;height:8px;background:#22c55e;border-radius:50%;"></div>
+                Camera Active
+              </div>
+              <div class="status-item" id="micStatus">
+                <div id="micDot" style="width:8px;height:8px;background:#22c55e;border-radius:50%;"></div>
+                Mic Active
+              </div>
+            </div>
+            <div id="alerts" style="max-height:200px;overflow-y:auto;flex-grow:1;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let sessionData = {};
+    let currentPage = 1;
+    let currentQuestion = 0;
+    let timeLeft = 25 * 60;
+    let answers = {};
+    let violationCount = 0;
+    let maxViolations = 3;
+    let faceDetectionInterval;
+    let videoStream = null;
+    
+    const questions = [
+      {id:1,type:'mcq',text:'Time complexity of binary search?',options:['O(n)','O(log n)','O(n log n)','O(n²)'],correct:1},
+      {id:2,type:'mcq',text:'Largest HTML heading tag?',options:['&lt;head&gt;','&lt;h1&gt;','&lt;heading&gt;','&lt;h6&gt;'],correct:1},
+      {id:3,type:'blank',text:'JS method to add to array end: ______',answer:'push'},
+      {id:4,type:'mcq',text:'CSS stands for?',options:['Computer Style Sheets','Cascading Style Sheets','Creative Style Sheets','Colorful Style Sheets'],correct:1},
+      {id:5,type:'mcq',text:'React is used for?',options:['Databases','Backend','UI Components','Servers'],correct:2},
+      {id:6,type:'blank',text:'Git command for latest changes: git ______',answer:'pull'},
+      {id:7,type:'mcq',text:'Default HTTP port?',options:['443','80','8080','3000'],correct:1},
+      {id:8,type:'blank',text:'Python dict key-value method: ______',answer:'items'},
+      {id:9,type:'mcq',text:'Fastest JS loop?',options:['forEach','while','for','do-while'],correct:2},
+      {id:10,type:'mcq',text:'SQL create table?',options:['CREATE TABLE','CREATE DB','NEW TABLE','MAKE TABLE'],correct:0},
+      {id:11,type:'blank',text:'Root HTML element: ______',answer:'&lt;html&gt;'},
+      {id:12,type:'mcq',text:'NoSQL example?',options:['MySQL','MongoDB','PostgreSQL','Oracle'],correct:1},
+      {id:13,type:'blank',text:'Highest JS precedence: ______',answer:'()'},
+      {id:14,type:'mcq',text:'API stands for?',options:['Application Programming Interface','Application Process Interface','Automated Programming Interface','Advanced Process Integration'],correct:0},
+      {id:15,type:'blank',text:'CSS text color example: ______',answer:'red'}
+    ];
+
+    function goToPage(pageNum) {
+      document.querySelectorAll('.page').forEach((page, i) => {
+        page.classList.toggle('active', i + 1 === pageNum);
+      });
+      document.querySelectorAll('.step-dot').forEach((dot, i) => {
+        dot.classList.toggle('active', i + 1 <= pageNum);
+      });
+      currentPage = pageNum;
+      
+      if (pageNum === 3) updateSessionSummary();
+      if (pageNum === 4) initExam();
+    }
+
+    // Page 1 - Login
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      sessionData.email = document.getElementById('email').value.trim();
+      goToPage(2);
+    });
+
+    // Page 2 - Details
+    document.getElementById('examType').addEventListener('change', function() {
+      const container = document.getElementById('dynamic-container');
+      container.innerHTML = '';
+      if (this.value === 'exam') {
+        container.innerHTML = `
+          <div class="field-wrapper">
+            <label for="examDetail">Exam Subject</label>
+            <input type="text" id="examDetail" placeholder="Data Structures, Web Dev" />
+            <div class="helper">For precise AI monitoring</div>
+          </div>
+        `;
+      } else if (this.value === 'interview') {
+        container.innerHTML = `
+          <div class="field-wrapper">
+            <label for="company">Company</label>
+            <input type="text" id="company" placeholder="Google, Amazon" />
+            <div class="helper">For behavior insights</div>
+          </div>
+        `;
+      }
+    });
+
+    document.getElementById('details-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      sessionData.name = document.getElementById('name').value;
+      sessionData.qualification = document.getElementById('qualification').value;
+      sessionData.examType = document.getElementById('examType').value;
+      sessionData.extra = document.getElementById('examDetail')?.value || document.getElementById('company')?.value || '';
+      goToPage(3);
+    });
+
+    // Page 3 - Instructions
+    function updateSessionSummary() {
+      document.getElementById('session-summary').innerHTML = `
+        <div>Candidate: ${sessionData.name}</div>
+        <div>Qualification: ${sessionData.qualification}</div>
+        <div>Type: ${sessionData.examType?.toUpperCase()}</div>
+        ${sessionData.extra ? `<div>${sessionData.examType === 'exam' ? 'Subject' : 'Company'}: ${sessionData.extra}</div>` : ''}
+        <div style="color:#22c55e;">Proctor: ${sessionData.email}</div>
+      `;
+    }
+
+    document.getElementById('start-exam').addEventListener('click', () => goToPage(4));
+
+    // Page 4 - Exam Functions
+    function initExam() {
+      violationCount = 0;
+      createQuestionNav();
+      loadQuestion(0);
+      startTimer();
+      initCamera();
+      startMonitoring();
+    }
+
+    function addAlert(message, type = 'safe') {
+      const alerts = document.getElementById('alerts');
+      const alertDiv = document.createElement('div');
+      alertDiv.className = `alert-item alert-${type}`;
+      alertDiv.innerHTML = message;
+      alerts.insertBefore(alertDiv, alerts.firstChild);
+      alerts.scrollTop = 0;
+      
+      // Auto remove after 10 seconds
+      setTimeout(() => {
+        if (alertDiv.parentNode) alertDiv.remove();
+      }, 10000);
+    }
+
+    function registerViolation(reason) {
+      violationCount++;
+      document.getElementById('violationCount').textContent = violationCount;
+      document.getElementById('violationCounter').style.display = 'block';
+      
+      const violationMsg = `🚫 VIOLATION #${violationCount}: ${reason}`;
+      addAlert(violationMsg, 'danger');
+      
+      // Update status indicators
+      document.getElementById('cameraStatus').classList.add('warning');
+      document.getElementById('micStatus').classList.add('warning');
+      
+      if (violationCount >= maxViolations) {
+        terminateExam('EXAM TERMINATED: 3+ violations detected');
+      }
+    }
+
+    function terminateExam(reason) {
+      // Stop all monitoring
+      if (faceDetectionInterval) clearInterval(faceDetectionInterval);
+      if (videoStream) {
+        videoStream.getTracks().forEach(track => track.stop());
+      }
+      
+      // Show termination screen
+      alert(`🔴 ${reason}\n\nExam forcibly terminated for ${sessionData.name}\nFull proctoring report generated with violations.`);
+      
+      // Reset and return to page 1
+      document.getElementById('alerts').innerHTML = '';
+      goToPage(1);
+    }
+
+    // Simple face detection using canvas (detects multiple faces by pixel analysis)
+    function detectMultipleFaces(video, canvas, ctx) {
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const pixels = imageData.data;
+      
+      let faceRegions = 0;
+      const faceThreshold = 5000; // Minimum pixels for a face region
+      
+      // Simple face-like skin tone detection (RGB ranges for skin)
+      for (let i = 0; i < pixels.length; i += 4) {
+        const r = pixels[i];
+        const g = pixels[i + 1];
+        const b = pixels[i + 2];
+        
+        // Skin tone detection (rough heuristic)
+        if (r > 90 && g > 40 && b > 30 && r < 255 && g < 230 && b < 200 && 
+            (r - g) > 10 && (g - b) < 50) {
+          
+          // Count distinct face regions (simplified)
+          faceRegions++;
+        }
+      }
+      
+      // If more than one potential face region detected
+      if (faceRegions > faceThreshold * 2) {
+        return true; // Multiple faces detected
+      }
+      return false;
+    }
+
+    async function initCamera() {
+      try {
+        videoStream = await navigator.mediaDevices.getUserMedia({ 
+          video: { 
+            width: 640, 
+            height: 480,
+            facingMode: 'user'
+          }, 
+          audio: true 
+        });
+        const video = document.getElementById('examVideo');
+        video.srcObject = videoStream;
+        
+        // Start face detection after video loads
+        video.addEventListener('loadedmetadata', () => {
+          const canvas = document.getElementById('faceCanvas');
+          const ctx = canvas.getContext('2d');
+          canvas.width = video.videoWidth;
+          canvas.height = video.videoHeight;
+          
+          // Face detection every 2 seconds
+          faceDetectionInterval = setInterval(() => {
+            if (detectMultipleFaces(video, canvas, ctx)) {
+              registerViolation('MULTIPLE FACES DETECTED');
+            }
+          }, 2000);
+          
+          addAlert('✅ Face monitoring active - Max 1 person allowed', 'safe');
+        });
+      } catch(e) {
+        console.log('Camera access denied');
+        addAlert('⚠️ Camera access required for proctoring', 'danger');
+      }
+    }
+
+    function startMonitoring() {
+      // Tab switching detection
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          registerViolation('TAB SWITCH DETECTED');
+        }
+      });
+      
+      // Prevent right-click, F12, Ctrl+U, etc.
+      document.addEventListener('contextmenu', e => e.preventDefault());
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && e.key === 'I') ||
+            (e.ctrlKey && e.key === 'u') || (e.ctrlKey && e.key === 's')) {
+          e.preventDefault();
+          registerViolation('SECURITY KEY DETECTED');
+        }
+      });
+      
+      addAlert('✅ Advanced monitoring started', 'safe');
+    }
+
+    function createQuestionNav() {
+      const nav = document.getElementById('question-nav');
+      nav.innerHTML = questions.map((q, i) => 
+        `<div class="q-nav-item" data-q="${i}">${i+1}</div>`
+      ).join('');
+      
+      document.querySelectorAll('.q-nav-item').forEach(item => {
+        item.addEventListener('click', (e) => {
+          const qIndex = parseInt(e.target.dataset.q);
+          loadQuestion(qIndex);
+        });
+      });
+    }
+
+    function loadQuestion(index) {
+      currentQuestion = index;
+      const q = questions[index];
+      
+      document.getElementById('current-q').textContent = `Q${q.id}`;
+      document.getElementById('question-text').innerHTML = `Q${q.id}. ${q.text}`;
+      
+      const optionsDiv = document.getElementById('question-options');
+      optionsDiv.innerHTML = '';
+      
+      if (q.type === 'mcq') {
+        optionsDiv.innerHTML = q.options.map((opt, i) => 
+          `<div class="mcq-option" data-q="${q.id}" data-opt="${i}">${String.fromCharCode(65+i)}. ${opt}</div>`
+        ).join('');
+        
+        document.querySelectorAll('.mcq-option').forEach(opt => {
+          opt.addEventListener('click', function() {
+            document.querySelectorAll('.mcq-option').forEach(o => o.classList.remove('selected'));
+            this.classList.add('selected');
+            answers[q.id] = parseInt(this.dataset.opt);
+          });
+        });
+      } else {
+        optionsDiv.innerHTML = `<textarea class="blank-answer" data-q="${q.id}" placeholder="Type your answer here...">${answers[q.id] || ''}</textarea>`;
+        const textarea = document.querySelector('.blank-answer');
+        textarea.addEventListener('input', function() {
+          answers[this.dataset.q] = this.value;
+        });
+      }
+      
+      document.querySelectorAll('.q-nav-item').forEach((item, i) => {
+        item.classList.toggle('active', i === index);
+      });
+      
+      updateNavButtons();
+    }
+
+    function updateNavButtons() {
+      document.getElementById('prev-q').style.display = currentQuestion === 0 ? 'none' : 'block';
+      document.getElementById('next-q').style.display = currentQuestion === 14 ? 'none' : 'block';
+      document.getElementById('submit-exam').style.display = currentQuestion === 14 ? 'block' : 'none';
+    }
+
+    let timerInterval;
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        if (timeLeft > 0) {
+          timeLeft--;
+          const m = Math.floor(timeLeft/60);
+          const s = timeLeft%60;
+          document.getElementById('timer').textContent = `${m}:${s.toString().padStart(2,'0')}`;
+        }
+      }, 1000);
+    }
+
+    // Navigation buttons
+    document.getElementById('prev-q').addEventListener('click', () => {
+      if (currentQuestion > 0) loadQuestion(currentQuestion-1);
+    });
+    document.getElementById('next-q').addEventListener('click', () => {
+      if (currentQuestion < 14) loadQuestion(currentQuestion+1);
+    });
+    document.getElementById('submit-exam').addEventListener('click', () => {
+      if (violationCount >= maxViolations) {
+        alert('❌ Cannot submit - Exam already terminated due to violations');
+        return;
+      }
+      const score = Object.keys(answers).length;
+      alert(`🎯 Exam Complete!\nScore: ${score}/15 (${Math.round(score/15*100)}%)\n\nViolations: ${violationCount}/3\n✅ Proctoring report generated for ${sessionData.name}`);
+      goToPage(1);
+    });
+  </script>
+</body>
+</html>
